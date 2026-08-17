@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<p>Haluatko varmasti poistaa asiakkaan:</p>
+<ul>
+    <li><strong>{{asiakas.etunimi}} {{asiakas.sukunimi}}</strong></li>
+    <li>{{asiakas.sahkoposti}}</li>
+    <li>{{asiakas.puhelin}}</li>
+</ul>
+
+<form method="post">
+    <button type="submit">Kyllä, poista</button>
+    <a href="{{url_for('index')}}">Peruuta</a>
+</form>
+
+{% endblock %}

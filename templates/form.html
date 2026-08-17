@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<form method="post">
+    <label>Etunimi</label>
+    <input type="text" name="etunimi" value="{{asiakas.etunimi if asiakas else ''}}" required maxLength="100">
+
+    <label>Sukunimi</label>
+    <input type="text" name="sukunimi" value="{{asiakas.sukunimi if asiakas else ''}}" required maxLength="100">
+
+    <label>Sähköposti</label>
+    <input type="email" name="sahkoposti" value="{{asiakas.sahkoposti if asiakas else ''}}">
+
+    {% if not asiakas or not asiakas.id %}
+    <label>Salasana</label>
+    <input type="password" name="salasana" value="{{asiakas.salasana if asiakas else ''}}" minLength="8" required>
+    {% endif %}
+
+    <label>Puhelin</label>
+    <input type="tel" name="puhelin" value="{{asiakas.puhelin if asiakas else ''}}">
+
+    <label>Katuosoite</label>
+    <input type="text" name="katuosoite" value="{{asiakas.katuosoite if asiakas else ''}}">
+
+    <label>Postinumero</label>
+    <input type="text" name="postinumero" value="{{asiakas.postinumero if asiakas else ''}}" pattern="[0-9]{5}">
+
+    <label>Postitoimipaikka</label>
+    <input type="text" name="postitoimipaikka" value="{{asiakas.postitoimipaikka if asiakas else ''}}">
+
+    <button type="submit">{{action}}</button>
+    <a href="{{url_for('index')}}">Peruuta</a>
+</form>
+{% endblock %}
